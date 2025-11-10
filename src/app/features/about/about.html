@@ -1,0 +1,51 @@
+<div class="container page-section" @fadeInUp>
+  <h1 class="page-title">About Me</h1>
+  <p class="page-subtitle">
+    A brief story about my journey and what I do.
+  </p>
+
+  <div class="about-grid">
+    <!-- Kolom Kiri: Gambar -->
+    <div class="image-column">
+      <div class="image-placeholder">
+        <!-- Anda bisa mengganti ini dengan gambar Anda -->
+        <mat-icon>person</mat-icon>
+      </div>
+    </div>
+
+    <!-- Kolom Kanan: Narasi -->
+    <div class="narrative-column">
+      <h2>My Story</h2>
+      <p>
+        Hello! I'm Rizki, a passionate Full Stack Developer with a love for creating elegant and efficient web applications. My journey into the world of programming started with a simple "Hello, World!" and has since grown into a deep-seated passion for building digital solutions that make a difference.
+      </p>
+      <p>
+        I thrive on turning complex problems into simple, beautiful, and intuitive designs. Whether it's architecting a robust backend or crafting a pixel-perfect frontend, I am committed to delivering high-quality work that not only meets but exceeds expectations.
+      </p>
+      <p>
+        When I'm not coding, you can find me exploring new technologies, contributing to open-source projects, or enjoying a good cup of coffee.
+      </p>
+      <a mat-stroked-button color="primary" routerLink="/contact">
+        Let's Connect
+      </a>
+    </div>
+  </div>
+
+  <!-- Bagian Keahlian -->
+  <div class="skills-section">
+    <h2 class="skills-title">What I Do</h2>
+    <div class="skills-grid" @staggerList>
+      @for (skill of skills; track skill.name) {
+        <div class="skill-item" @staggerList>
+          <div class="skill-icon-wrapper">
+            <mat-icon color="primary">{{ skill.icon }}</mat-icon>
+          </div>
+          <div class="skill-text">
+            <h3>{{ skill.name }}</h3>
+            <p>{{ skill.description }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

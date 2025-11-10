@@ -1,17 +1,34 @@
-/* src/app/features/projects/projects.component.scss */
+.page-section {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+  background-color: #f8f9fa; // A light, clean background
+  min-height: calc(100vh - 64px);
+}
+
+.page-title {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.page-subtitle {
+  text-align: center;
+  font-size: 1.1rem;
+  color: #6c757d;
+  max-width: 600px;
+  margin: 0 auto 4rem auto;
+}
+
 .projects-grid {
   display: grid;
-  // 1 kolom di mobile
-  grid-template-columns: 1fr;
-  gap: 2rem; // Jarak antar kartu
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+}
 
-  // 2 kolom di tablet
-  @media (min-width: 768px) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  // 3 kolom di desktop
-  @media (min-width: 1024px) {
-    grid-template-columns: repeat(3, 1fr);
-  }
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 5rem 0;
 }

@@ -1,1 +1,39 @@
-<p>footer works!</p>
+<footer class="main-footer">
+  <div class="footer-content container">
+
+    <!-- Kolom Kiri: Brand & Quick Links -->
+    <div class="footer-column links-column">
+      <h3 class="footer-title">Rizki.</h3>
+      <nav class="footer-nav">
+        <a routerLink="/">Home</a>
+        <a routerLink="/about">About</a>
+        <a routerLink="/projects">Projects</a>
+        <a routerLink="/contact">Contact</a>
+      </nav>
+    </div>
+
+    <!-- Kolom Kanan: Social Media -->
+    <div class="footer-column social-column">
+      <h3 class="footer-title">Connect</h3>
+      <div class="social-links">
+        <a mat-icon-button href="https://github.com/your-username" target="_blank" aria-label="GitHub">
+          <mat-icon svgIcon="github"></mat-icon>
+        </a>
+        <a mat-icon-button href="https://linkedin.com/in/your-profile" target="_blank" aria-label="LinkedIn">
+          <mat-icon svgIcon="linkedin"></mat-icon>
+        </a>
+        <a mat-icon-button href="https://twitter.com/your-username" target="_blank" aria-label="Twitter">
+          <mat-icon svgIcon="twitter"></mat-icon>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bagian Bawah: Copyright -->
+  <div class="footer-bottom">
+    <div class="container">
+      <p class="copyright-text">© {{ currentYear }} Rizki. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>

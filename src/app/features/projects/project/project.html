@@ -1,7 +1,7 @@
 <div class="container page-section">
   <h1 class="page-title">My Projects</h1>
   <p class="page-subtitle">
-    Beberapa proyek yang telah saya bangun dengan cinta dan kopi.
+    A collection of projects I've built with passion and dedication.
   </p>
 
   @if (projects$ | async; as projects) {
@@ -11,6 +11,8 @@
       }
     </div>
   } @else {
-    <p style="text-align: center; font-size: 1.2rem;">Loading projects...</p>
+    <div class="loading-spinner">
+      <mat-spinner diameter="50"></mat-spinner>
+    </div>
   }
 </div>

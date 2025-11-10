@@ -1,0 +1,67 @@
+<div class="container page-section" @fadeInUp>
+  <h1 class="page-title">Get in Touch</h1>
+  <p class="page-subtitle">
+    Have a project in mind or just want to say hello? I'd love to hear from you.
+  </p>
+
+  <div class="contact-grid">
+
+    <!-- Kolom Kiri: Form Kontak -->
+    <form class="contact-form" [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+      <mat-form-field appearance="outline">
+        <mat-label>Full Name</mat-label>
+        <input matInput formControlName="name" placeholder="Your Name">
+        @if (name?.hasError('required')) {
+          <mat-error>Name is required</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Email Address</mat-label>
+        <input matInput formControlName="email" placeholder="your.email@example.com">
+        @if (email?.hasError('required')) {
+          <mat-error>Email is required</mat-error>
+        }
+        @if (email?.hasError('email')) {
+          <mat-error>Please enter a valid email format</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Message</mat-label>
+        <textarea matInput formControlName="message" rows="6" placeholder="How can I help you?"></textarea>
+        @if (message?.hasError('required')) {
+          <mat-error>Message is required</mat-error>
+        }
+        @if (message?.hasError('minlength')) {
+          <mat-error>Message must be at least 10 characters long</mat-error>
+        }
+      </mat-form-field>
+
+      <button mat-flat-button color="primary" type="submit" [disabled]="contactForm.invalid" class="submit-button">
+        Send Message
+      </button>
+    </form>
+
+    <!-- Kolom Kanan: Info Kontak -->
+    <div class="contact-info">
+      <h3 class="info-title">Contact Information</h3>
+      <p class="info-text">
+        Feel free to reach out to me through any of the following platforms. I'm always open to discussing new projects, creative ideas, or opportunities to be part of an amazing team.
+      </p>
+      <div class="info-item">
+        <mat-icon>email</mat-icon>
+        <a href="mailto:your.email@example.com">your.email@example.com</a>
+      </div>
+      <div class="info-item">
+        <mat-icon>link</mat-icon>
+        <a href="https://www.linkedin.com/in/your-profile" target="_blank">LinkedIn</a>
+      </div>
+      <div class="info-item">
+        <mat-icon>code</mat-icon>
+        <a href="https://github.com/your-username" target="_blank">GitHub</a>
+      </div>
+    </div>
+
+  </div>
+</div>

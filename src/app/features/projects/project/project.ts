@@ -4,21 +4,26 @@ import { Observable } from 'rxjs';
 import { ProjectModel } from '../../../shared/models/project.model';
 import { AsyncPipe } from '@angular/common';
 import { ProjectCard } from '../../../shared/components/project-card/project-card';
-import {ProjectService} from '../../../shared/services/project';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import {ProjectService} from '../../../shared/services/project'; // Import spinner
 
 @Component({
   selector: 'app-project',
   standalone: true,
-  imports: [AsyncPipe, ProjectCard],
+  imports: [
+    AsyncPipe,
+    ProjectCard,
+    MatProgressSpinnerModule // Add spinner to imports
+  ],
   templateUrl: './project.html',
   styleUrl: './project.scss',
   animations: [
     trigger('listAnimation', [
       transition(':increment', [
         query(':enter', [
-          style({ opacity: 0, transform: 'translateY(30px)' }),
+          style({ opacity: 0, transform: 'translateY(20px)' }),
           stagger('100ms', [
-            animate('600ms cubic-bezier(0.35, 0, 0.25, 1)',
+            animate('500ms ease-out',
               style({ opacity: 1, transform: 'translateY(0)' })
             )
           ])
@@ -28,10 +33,8 @@ import {ProjectService} from '../../../shared/services/project';
   ]
 })
 export class Project implements OnInit {
-  // Gunakan $ untuk menandakan Observable
   public projects$!: Observable<ProjectModel[]>;
 
-  // Injeksi service (Prinsip 'D' - Dependency Injection)
   constructor(private projectService: ProjectService) {}
 
   ngOnInit(): void {

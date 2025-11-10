@@ -1,0 +1,17 @@
+/* src/app/features/projects/projects.component.scss */
+.projects-grid {
+  display: grid;
+  // 1 kolom di mobile
+  grid-template-columns: 1fr;
+  gap: 2rem; // Jarak antar kartu
+
+  // 2 kolom di tablet
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  // 3 kolom di desktop
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

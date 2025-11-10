@@ -1,0 +1,16 @@
+<div class="container page-section">
+  <h1 class="page-title">My Projects</h1>
+  <p class="page-subtitle">
+    Beberapa proyek yang telah saya bangun dengan cinta dan kopi.
+  </p>
+
+  @if (projects$ | async; as projects) {
+    <div class="projects-grid" [@listAnimation]="projects.length">
+      @for (project of projects; track project.id) {
+        <app-project-card [project]="project"></app-project-card>
+      }
+    </div>
+  } @else {
+    <p style="text-align: center; font-size: 1.2rem;">Loading projects...</p>
+  }
+</div>

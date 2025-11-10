@@ -5,7 +5,7 @@ import {Observable, of} from 'rxjs';
 @Injectable({
   providedIn: 'root',
 })
-export class Project {
+export class ProjectService {
   private mockProjects: ProjectModel[] = [
     {
       id: '1',

@@ -1,0 +1,10 @@
+/* src/app/app.component.scss */
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; // Memastikan footer menempel di bawah
+}
+
+.main-content {
+  flex-grow: 1; // Mengisi ruang tersisa
+}

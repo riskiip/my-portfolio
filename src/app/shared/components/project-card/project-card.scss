@@ -1,0 +1,48 @@
+/* src/app/shared/components/project-card/project-card.component.scss */
+.project-card {
+  height: 100%; // Mengisi grid
+  display: flex;
+  flex-direction: column;
+  // Animasi "tidak membosankan" saat hover
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-10px); // Mengangkat kartu
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15); // Bayangan lebih besar
+  }
+}
+
+.project-image {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.project-content {
+  padding: 1.5rem; // 24px
+  flex-grow: 1; // Mendorong action ke bawah
+}
+
+.project-title {
+  font-size: 1.5rem; // 24px
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.project-description {
+  color: #555;
+  margin-bottom: 1rem;
+  min-height: 4.5em; // Sediakan ruang untuk 3 baris deskripsi
+}
+
+.project-tag {
+  background-color: #e8eaf6 !important; // Warna chip (indigo-100)
+  color: #3f51b5 !important; // Warna teks chip (indigo-800)
+  font-weight: 500 !important;
+}
+
+.project-actions {
+  padding: 1.5rem;
+  padding-top: 0;
+  display: flex;
+  gap: 0.5rem;
+}

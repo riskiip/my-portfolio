@@ -26,13 +26,18 @@ export class Footer {
 
   constructor() {
     // Register custom SVG icons
-    this.matIconRegistry.addSvgIcon(
-      'github',
-      this.domSanitizer.bypassSecurityTrustResourceUrl('assets/icons/github.svg')
-    );
+    // (Menghapus GitHub, menambahkan Instagram & TikTok)
     this.matIconRegistry.addSvgIcon(
       'linkedin',
       this.domSanitizer.bypassSecurityTrustResourceUrl('assets/icons/linkedin.svg')
+    );
+    this.matIconRegistry.addSvgIcon(
+      'instagram',
+      this.domSanitizer.bypassSecurityTrustResourceUrl('assets/icons/instagram.svg')
+    );
+    this.matIconRegistry.addSvgIcon(
+      'tiktok',
+      this.domSanitizer.bypassSecurityTrustResourceUrl('assets/icons/tiktok.svg')
     );
     this.matIconRegistry.addSvgIcon(
       'twitter',

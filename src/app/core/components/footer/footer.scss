@@ -1,87 +1,121 @@
+/* Menggunakan variabel untuk konsistensi */
+:host {
+  --footer-bg: #111;           // Background hitam pekat
+  --text-primary: #f0f0f0;    // Teks putih (tidak murni)
+  --text-secondary: #888;     // Teks abu-abu
+  --border-color: #2a2a2a;    // Warna border pemisah
+  --brand-primary: #3f51b5;   // Warna Indigo dari tema Anda
+}
+
 .main-footer {
-  background-color: #212529; // Dark background for a modern feel
-  color: #adb5bd; // Soft text color
-  padding-top: 3rem;
+  background-color: var(--footer-bg);
+  color: var(--text-secondary);
+  padding-top: 4rem; // Lebih banyak 'white space'
 }
 
 .footer-content {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap; // Agar responsif
   justify-content: space-between;
-  gap: 2rem;
-  padding-bottom: 3rem;
-
-  @media (min-width: 768px) {
-    flex-direction: row;
-  }
+  gap: 2.5rem;
+  padding-bottom: 2.5rem;
 }
 
 .footer-column {
-  text-align: center;
-
-  @media (min-width: 768px) {
-    text-align: left;
-  }
+  flex: 1;
+  min-width: 250px; // Membantu wrapping di layar kecil
 }
 
-.footer-title {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: #ffffff;
-  margin-bottom: 1.5rem;
+/* Kolom Kiri: Brand & Navigasi */
+.links-column {
+  text-align: left;
 }
 
-.links-column .footer-title {
-  font-size: 1.5rem;
+.footer-brand {
+  font-size: 2.25rem; // Jadikan brand Anda menonjol
   font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 1.5rem 0;
 }
 
 .footer-nav {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1rem; // Jarak antar link
 
   a {
-    color: #adb5bd;
+    color: var(--text-secondary);
     text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
     transition: color 0.3s ease;
 
     &:hover {
-      color: #ffffff;
-      text-decoration: underline;
+      color: var(--brand-primary); // Hover dengan warna tema
     }
   }
+}
+
+/* Kolom Kanan: Social */
+.social-column {
+  text-align: left;
+
+  @media (min-width: 768px) {
+    text-align: left; // Tetap left, atau 'right' jika Anda suka
+  }
+}
+
+.footer-title {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-transform: uppercase; // Estetika modern
+  letter-spacing: 1px;
+  margin-bottom: 1.5rem;
 }
 
 .social-links {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 1rem;
-
-  @media (min-width: 768px) {
-    justify-content: flex-start;
-  }
-
-  a[mat-icon-button] {
-    background-color: rgba(255, 255, 255, 0.1);
-    color: #ffffff;
-    transition: background-color 0.3s ease, transform 0.3s ease;
-
-    &:hover {
-      background-color: #007bff;
-      transform: translateY(-3px);
-    }
-  }
 }
 
-.footer-bottom {
-  background-color: #1a1e21;
-  padding: 1.5rem 0;
-  text-align: center;
+/* * INI BAGIAN "TIDAK MEMBOSANKAN"
+ * Ikon minimalis dengan hover effect unik
+ */
+.social-icon {
+  color: var(--text-secondary); // Warna ikon dasar (abu-abu)
+  transform: scale(1);
+
+  // Transisi 'bouncy' untuk pop-up dan transisi 'ease' untuk warna
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+  color 0.3s ease;
+
+  &:hover {
+    // 1. Tetap ada animasi 'pop'
+    transform: scale(1.15) translateY(-3px);
+
+    // 2. INI PERBAIKANNYA:
+    // Semua ikon berubah ke warna tema utama (Indigo)
+    // Jauh lebih bersih dan tidak "nabrak"
+    color: var(--brand-primary);
+  }
+
+  /* * HAPUS SEMUA HOVER EFFECT PER-BRAND DI BAWAH INI:
+   * (Hapus &.linkedin:hover, &.instagram:hover, &.tiktok:hover, dll.)
+   */
+}
+
+
+/* Bagian Copyright */
+.footer-bottom-bar {
+  padding: 2rem 0;
+  border-top: 1px solid var(--border-color); // Garis pemisah minimalis
 }
 
 .copyright-text {
   font-size: 0.9rem;
-  color: #6c757d;
+  color: #777;
+  text-align: center;
   margin: 0;
 }
